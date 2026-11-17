@@ -1,0 +1,16 @@
+# Geheimnisse
+.env
+
+# Daten und Ergebnisse (lassen sich jederzeit neu erzeugen)
+data/
+output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / System
+.vscode/
+.DS_Store
