@@ -49,6 +49,18 @@ Prüft, ob das Speicher-Signal mehr aussagt als der bisherige Preistrend (20 / 6
 partielle Korrelation, Doppelsortierung nach Trend und Speicher, Zufallstest.
 Ergebnis: Bericht im Terminal und `output/trendkontrolle.png`.
 
+## Schritt 4: Paper Trading (läuft automatisch)
+
+Jeden Werktag um ca. 21:17 Uhr startet GitHub Actions `paper_trading.py`
+(`.github/workflows/paper_trading.yml`). Das Skript berechnet das Speicher-Signal,
+legt die Position fest, trägt die Ergebnisse früherer Tage nach und schreibt:
+
+- `paper_trading/journal.csv`: alle Signale und Ergebnisse
+- `paper_trading/stand.md`: Übersicht, direkt auf GitHub lesbar
+- `paper_trading/REGELN.md`: vorab festgelegte Regeln und Auswertungsplan
+
+Voraussetzung: Secret `AGSI_API_KEY` unter Settings → Secrets and variables → Actions.
+
 ## Datenquellen
 
 - GIE (Gas Infrastructure Europe) AGSI+: EU-Gasspeicher, täglich ab 2011

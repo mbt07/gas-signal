@@ -1,0 +1,45 @@
+name: Paper Trading
+
+on:
+  schedule:
+    # Montag bis Freitag, 20:17 UTC = 21:17 Uhr Winterzeit / 22:17 Uhr Sommerzeit.
+    # Dann sind der TTF-Schlusskurs und die AGSI-Daten (ab 19:30 Uhr) veröffentlicht.
+    - cron: "17 20 * * 1-5"
+  workflow_dispatch: {}   # erlaubt manuelles Starten über den Reiter "Actions"
+
+permissions:
+  contents: write         # damit das Journal ins Repository geschrieben werden darf
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Pakete installieren
+        run: pip install -r requirements.txt
+
+      - name: Paper Trading ausführen
+        env:
+          AGSI_API_KEY: ${{ secrets.AGSI_API_KEY }}
+        run: python paper_trading.py
+
+      - name: Journal speichern
+        if: always()   # auch bei Teilfehlern speichern, was berechnet wurde
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add paper_trading/
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+          else
+            git commit -m "Paper Trading $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi
