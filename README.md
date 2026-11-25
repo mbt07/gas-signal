@@ -61,6 +61,17 @@ legt die Position fest, trägt die Ergebnisse früherer Tage nach und schreibt:
 
 Voraussetzung: Secret `AGSI_API_KEY` unter Settings → Secrets and variables → Actions.
 
+## Schritt 5: Dashboard (GitHub Pages)
+
+```bash
+python dashboard.py --backtest   # einmalig: Backtest-Ergebnisse nach docs/backtest.json einfrieren
+python dashboard.py              # Seite docs/index.html neu bauen (läuft abends automatisch)
+```
+
+Die Seite zeigt den Live-Stand des Paper Tradings, die Backtest-Ergebnisse, gescheiterte
+Hypothesen, Methode und Grenzen. Grafiken: Chart.js (`docs/assets/chart.umd.min.js`).
+Veröffentlicht über Settings → Pages → Branch `main`, Ordner `/docs`.
+
 ## Datenquellen
 
 - GIE (Gas Infrastructure Europe) AGSI+: EU-Gasspeicher, täglich ab 2011
