@@ -59,17 +59,21 @@ COLUMNS = [
 # Daten holen
 # ---------------------------------------------------------------------------
 
-def fetch_storage(start, end, api_key):
-    """EU-Speicherstand (% voll) pro Gastag."""
-    params = {"type": "eu", "from": start.isoformat(), "to": end.isoformat(),
-              "size": 300, "page": 1}
-    rows = []
-    while True:
+def _fetch_storage_once(start, end, api_key):
+    size, page, rows = 300, 1, []
+    while page <= 50:
+        params = {"type": "eu", "from": start.isoformat(), "to": end.isoformat(),
+                  "size": size, "page": page}
         js = get_json(AGSI_URL, params=params, headers={"x-key": api_key})
-        rows.extend(js.get("data", []))
-        if params["page"] >= int(js.get("last_page", 1) or 1):
+        data = js.get("data", []) or []
+        rows.extend(data)
+        last_page = js.get("last_page")
+        # Nicht allein auf "last_page" verlassen: weiterblättern, solange volle Seiten kommen.
+        if not data or (last_page and page >= int(last_page) and len(data) < size):
             break
-        params["page"] += 1
+        if last_page and page >= int(last_page) and len(data) == size:
+            print(f"  Hinweis: AGSI meldet last_page={last_page}, Seite {page} ist aber voll. Blättere weiter.")
+        page += 1
         time.sleep(1.1)
     df = pd.DataFrame(rows)
     if df.empty or "gasDayStart" not in df:
@@ -77,6 +81,22 @@ def fetch_storage(start, end, api_key):
     s = pd.Series(pd.to_numeric(df["full"], errors="coerce").values,
                   index=pd.to_datetime(df["gasDayStart"]), name="full")
     return s[~s.index.duplicated()].sort_index()
+
+
+def fetch_storage(start, end, api_key):
+    """EU-Speicherstand (% voll) pro Gastag. Prüft, ob die Historie vollständig ist."""
+    need_from = pd.Timestamp(start) + pd.Timedelta(days=60)
+    for attempt in range(3):
+        s = _fetch_storage_once(start, end, api_key)
+        valid = s.dropna()
+        span = (f"{valid.index.min():%d.%m.%Y} bis {valid.index.max():%d.%m.%Y}" if len(valid) else "keine Werte")
+        print(f"  Speicher: {len(valid)} Gastage geladen ({span})")
+        if len(valid) and valid.index.min() <= need_from and len(valid) > 300 * 5:
+            return s
+        print(f"  Historie unvollständig (Versuch {attempt + 1} von 3), neuer Versuch in 30 Sekunden ...")
+        time.sleep(30)
+    raise RuntimeError(f"AGSI lieferte nur {len(valid)} Gastage ({span}), "
+                       f"gebraucht werden Daten ab {pd.Timestamp(start):%d.%m.%Y}.")
 
 
 def fetch_ttf(start):

@@ -1,0 +1,45 @@
+name: Dashboard online stellen
+
+# Veröffentlicht den Ordner docs/ auf GitHub Pages:
+#  - nach jedem Lauf von "Paper Trading" (der Bot-Commit allein löst keine Veröffentlichung aus)
+#  - wenn du selbst etwas in docs/ änderst und pushst
+#  - manuell über den Reiter "Actions"
+on:
+  workflow_run:
+    workflows: ["Paper Trading"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main          # neuester Stand inklusive des Bot-Commits
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+      - name: Veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v5
