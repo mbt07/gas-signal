@@ -1,13 +1,13 @@
 # Paper Trading: Stand
 
-Letzte Aktualisierung: 26.11.2026  
-Signale im Journal: 7, davon ausgewertet: 5
+Letzte Aktualisierung: 27.11.2026  
+Signale im Journal: 8, davon ausgewertet: 5
 
 Regeln und Auswertungsplan: siehe [REGELN.md](REGELN.md)
 
 ## Aktuelle Positionen
 
-- Signal vom 26.11.2026, Speicherstand Gastag 25.11.2026: 67.2 % (Normal 85.2 %, Abweichung -18.0 Pp.)
+- Signal vom 27.11.2026, Speicherstand Gastag 26.11.2026: 66.6 % (Normal 84.8 %, Abweichung -18.2 Pp.)
 - Speicher-Regel: **LONG**
 - Trend-Regel (Vergleich): **LONG**
 
@@ -25,6 +25,7 @@ Hinweis: Aussagekräftig wird das frühestens nach 6 bis 12 Monaten.
 
 | Signal | Speicher-Abw. | Pos. Speicher | Pos. Trend | Rendite | Ergebnis Speicher |
 |---|---:|:---:|:---:|---:|---:|
+| 27.11.2026 | -18.2 | +1 | +1 | offen | offen |
 | 26.11.2026 | -18.0 | +1 | +1 | offen | offen |
 | 25.11.2026 | -17.7 | +1 | +1 | offen | offen |
 | 23.11.2026 | -17.4 | +1 | +1 | -4.76% | -4.76% |
