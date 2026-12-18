@@ -1,7 +1,7 @@
 # Paper Trading: Stand
 
-Letzte Aktualisierung: 17.12.2026  
-Signale im Journal: 22, davon ausgewertet: 19
+Letzte Aktualisierung: 19.12.2026  
+Signale im Journal: 22, davon ausgewertet: 20
 
 Regeln und Auswertungsplan: siehe [REGELN.md](REGELN.md)
 
@@ -15,9 +15,9 @@ Regeln und Auswertungsplan: siehe [REGELN.md](REGELN.md)
 
 | Regel | Tage | Rendite kumuliert | Trefferquote |
 |---|---:|---:|---:|
-| Speicher | 19 | -15.7% | 47% |
-| Trend 60 (Vergleich) | 19 | +20.8% | 59% |
-| Immer long (Vergleich) | 19 | -15.7% | 47% |
+| Speicher | 20 | -12.2% | 50% |
+| Trend 60 (Vergleich) | 20 | +16.0% | 56% |
+| Immer long (Vergleich) | 20 | -12.2% | 50% |
 
 Hinweis: Aussagekräftig wird das frühestens nach 6 bis 12 Monaten.
 
@@ -27,7 +27,7 @@ Hinweis: Aussagekräftig wird das frühestens nach 6 bis 12 Monaten.
 |---|---:|:---:|:---:|---:|---:|
 | 17.12.2026 | -19.0 | +1 | -1 | offen | offen |
 | 16.12.2026 | -19.2 | +1 | -1 | offen | offen |
-| 15.12.2026 | -19.2 | +1 | -1 | offen | offen |
+| 15.12.2026 | -19.2 | +1 | -1 | +4.17% | +4.17% |
 | 14.12.2026 | -19.3 | +1 | -1 | -6.53% | -6.53% |
 | 11.12.2026 | -20.0 | +1 | -1 | +1.83% | +1.83% |
 | 10.12.2026 | -20.0 | +1 | -1 | -5.72% | -5.72% |
