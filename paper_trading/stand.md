@@ -1,6 +1,6 @@
 # Paper Trading: Stand
 
-Letzte Aktualisierung: 01.01.2027  
+Letzte Aktualisierung: 02.01.2027  
 Signale im Journal: 29, davon ausgewertet: 26
 
 Regeln und Auswertungsplan: siehe [REGELN.md](REGELN.md)
